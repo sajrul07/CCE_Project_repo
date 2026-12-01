@@ -1,0 +1,853 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Scholarship Awareness for Students</title>
+    <style>
+      :root {
+        --navy: #14284b;
+        --teal: #15918d;
+        --tint: #eaf3f5;
+        --line: #d6e4ea;
+        --ink: #1f2a3c;
+        --muted: #5b6b80;
+        --amber: #8a5a00;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family: "Inter", "Segoe UI", Calibri, Arial, sans-serif;
+        color: var(--ink);
+        background: #fff;
+        line-height: 1.55;
+        font-size: 17px;
+      }
+      header {
+        background: var(--navy);
+        color: #fff;
+        padding: 22px 20px;
+      }
+      header h1 {
+        font-size: clamp(20px, 3.6vw, 28px);
+        font-weight: 800;
+        max-width: 900px;
+        margin: 0 auto;
+        letter-spacing: -0.01em;
+      }
+      header p {
+        max-width: 900px;
+        margin: 4px auto 0;
+        color: #9cc9d0;
+        font-size: 15px;
+      }
+      main {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 22px 20px 60px;
+      }
+      .steps {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 26px;
+        list-style: none;
+        flex-wrap: wrap;
+      }
+      .steps li {
+        flex: 1;
+        min-width: 120px;
+        padding: 10px 12px;
+        border-radius: 10px;
+        background: var(--tint);
+        color: var(--muted);
+        font-size: 14px;
+        font-weight: 600;
+        border: 1.5px solid transparent;
+      }
+      .steps li b {
+        display: block;
+        font-size: 12px;
+        font-weight: 700;
+      }
+      .mprog,
+      .short {
+        display: none;
+      }
+      .steps li.on {
+        background: var(--teal);
+        color: #fff;
+      }
+      .steps li.done {
+        background: #fff;
+        border-color: var(--teal);
+        color: var(--teal);
+      }
+      section.step {
+        display: none;
+      }
+      section.step.show {
+        display: block;
+      }
+      h2 {
+        font-size: clamp(24px, 4vw, 32px);
+        color: var(--navy);
+        margin-bottom: 12px;
+        letter-spacing: -0.01em;
+      }
+      h3 {
+        font-size: 19px;
+        color: var(--navy);
+      }
+      p {
+        margin-bottom: 12px;
+      }
+      ul.tick {
+        margin: 0 0 14px 20px;
+      }
+      ul.tick li {
+        margin-bottom: 6px;
+      }
+      .box {
+        background: var(--tint);
+        border-radius: 14px;
+        padding: 18px 20px;
+        margin: 16px 0;
+      }
+      .warn {
+        color: var(--amber);
+        font-weight: 600;
+      }
+      .btn {
+        display: inline-block;
+        background: var(--navy);
+        color: #fff;
+        border: 0;
+        border-radius: 10px;
+        padding: 13px 22px;
+        font-size: 17px;
+        font-weight: 700;
+        cursor: pointer;
+        text-decoration: none;
+        font-family: inherit;
+      }
+      .btn:disabled {
+        background: #a9b4c2;
+        cursor: not-allowed;
+      }
+      .btn.alt {
+        background: #fff;
+        color: var(--navy);
+        border: 1.5px solid var(--navy);
+      }
+      .nav {
+        display: flex;
+        gap: 12px;
+        margin-top: 22px;
+        flex-wrap: wrap;
+      }
+      label.chk {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        font-weight: 600;
+        margin: 14px 0;
+        cursor: pointer;
+      }
+      label.chk input {
+        width: 22px;
+        height: 22px;
+        margin-top: 2px;
+        accent-color: var(--teal);
+        flex: none;
+      }
+      .formwrap iframe {
+        width: 100%;
+        height: 720px;
+        border: 1.5px solid var(--line);
+        border-radius: 12px;
+        background: #fff;
+      }
+      .notice {
+        border: 1.5px dashed var(--amber);
+        color: var(--amber);
+        border-radius: 12px;
+        padding: 16px;
+        margin-bottom: 12px;
+        font-weight: 600;
+      }
+      .card {
+        border: 1.5px solid var(--line);
+        border-radius: 14px;
+        margin-bottom: 12px;
+        overflow: hidden;
+        background: #fff;
+        scroll-margin-top: 12px;
+        transition:
+          border-color 0.35s ease,
+          box-shadow 0.35s ease;
+      }
+      .card.open {
+        border-color: var(--navy);
+        box-shadow: 0 6px 18px rgba(20, 40, 75, 0.12);
+      }
+      .head {
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        text-align: left;
+        padding: 16px 18px;
+        background: #fff;
+        color: var(--navy);
+        border: 0;
+        cursor: pointer;
+        font: inherit;
+        font-weight: 750;
+        font-size: 19px;
+        transition:
+          background-color 0.35s ease,
+          color 0.35s ease;
+      }
+      .head:focus-visible {
+        outline: 3px solid var(--teal);
+        outline-offset: -3px;
+      }
+      .head small {
+        display: block;
+        font-weight: 500;
+        font-size: 14px;
+        color: var(--muted);
+        transition: color 0.35s ease;
+      }
+      .card.open .head {
+        background: var(--navy);
+        color: #fff;
+      }
+      .card.open .head small {
+        color: #9cc9d0;
+      }
+      .chev {
+        flex: none;
+        width: 11px;
+        height: 11px;
+        border-right: 3px solid var(--teal);
+        border-bottom: 3px solid var(--teal);
+        transform: rotate(45deg);
+        margin: 0 6px 4px 0;
+        transition:
+          transform 0.4s ease,
+          border-color 0.35s ease;
+      }
+      .card.open .chev {
+        transform: rotate(-135deg);
+        border-color: #8fd3ce;
+        margin-bottom: -4px;
+      }
+      .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 8px;
+      }
+      .tag {
+        font-size: 12.5px;
+        font-weight: 700;
+        padding: 3px 10px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+      }
+      .tag.m {
+        background: #ddf1ef;
+        color: #0e6b68;
+        border-color: #b6e0dc;
+      }
+      .tag.w {
+        background: #e3eaf6;
+        color: #1f4c86;
+        border-color: #c4d3ec;
+      }
+      .panel {
+        display: grid;
+        grid-template-rows: 0fr;
+        transition: grid-template-rows 0.4s ease;
+      }
+      .card.open .panel {
+        grid-template-rows: 1fr;
+      }
+      .panel-in {
+        overflow: hidden;
+        min-height: 0;
+        visibility: hidden;
+        transition: visibility 0s linear 0.4s;
+      }
+      .card.open .panel-in {
+        visibility: visible;
+        transition-delay: 0s;
+      }
+      .rows {
+        padding: 6px 18px 14px;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .card,
+        .head,
+        .head small,
+        .chev,
+        .panel,
+        .panel-in {
+          transition: none !important;
+        }
+      }
+      .row {
+        display: grid;
+        grid-template-columns: 112px 1fr;
+        gap: 12px;
+        padding: 10px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .row:last-child {
+        border: 0;
+      }
+      .row b {
+        color: var(--teal);
+      }
+      .row a {
+        color: var(--teal);
+        font-weight: 600;
+        word-break: break-word;
+        text-decoration: underline;
+      }
+      .gets {
+        font-weight: 800;
+        color: var(--navy);
+        font-size: 19px;
+      }
+      .links a {
+        color: var(--teal);
+        font-weight: 600;
+        margin-right: 14px;
+        display: inline-block;
+      }
+      footer {
+        border-top: 1px solid var(--line);
+        padding: 18px 20px;
+        color: var(--muted);
+        font-size: 14px;
+        text-align: center;
+      }
+      .row a.vid {
+        display: inline-block;
+        background: var(--teal);
+        color: #fff;
+        text-decoration: none;
+        padding: 11px 18px;
+        border-radius: 10px;
+        font-weight: 700;
+      }
+      html {
+        -webkit-text-size-adjust: 100%;
+      }
+      body {
+        padding-left: env(safe-area-inset-left);
+        padding-right: env(safe-area-inset-right);
+      }
+      @media (max-width: 600px) {
+        body {
+          font-size: 16px;
+        }
+        header {
+          padding: 12px 16px;
+        }
+        header h1 {
+          font-size: 18px;
+          line-height: 1.25;
+        }
+        header p {
+          font-size: 13px;
+          margin: 2px 0 0;
+        }
+        .long {
+          display: none;
+        }
+        .short {
+          display: inline;
+        }
+        main {
+          padding: 16px 16px 48px;
+        }
+        .steps {
+          display: none;
+        }
+        .mprog {
+          display: block;
+          position: sticky;
+          top: 0;
+          z-index: 10;
+          background: #fff;
+          margin: -16px -16px 16px;
+          padding: 10px 16px 12px;
+          border-bottom: 1px solid var(--line);
+        }
+        .mtext {
+          display: flex;
+          justify-content: space-between;
+          gap: 10px;
+          font-size: 14px;
+          margin-bottom: 8px;
+        }
+        .mtext b {
+          color: var(--teal);
+        }
+        .mtext span {
+          color: var(--navy);
+          font-weight: 600;
+        }
+        .bar {
+          height: 6px;
+          background: var(--tint);
+          border-radius: 99px;
+          overflow: hidden;
+        }
+        .bar i {
+          display: block;
+          height: 100%;
+          width: 25%;
+          background: var(--teal);
+          border-radius: 99px;
+          transition: width 0.4s ease;
+        }
+        .head {
+          padding: 14px 16px;
+          font-size: 18px;
+          min-height: 58px;
+        }
+        .rows {
+          padding: 4px 16px 14px;
+        }
+        .row {
+          grid-template-columns: 1fr;
+          gap: 2px;
+          padding: 10px 0;
+        }
+        .gets {
+          font-size: 18px;
+        }
+        .box {
+          padding: 16px;
+        }
+        .nav {
+          flex-direction: column-reverse;
+          gap: 10px;
+        }
+        .btn {
+          width: 100%;
+          text-align: center;
+          padding: 15px 18px;
+        }
+        label.chk {
+          padding: 8px 0;
+          font-size: 16px;
+        }
+        label.chk input {
+          width: 26px;
+          height: 26px;
+        }
+        .formwrap iframe {
+          height: 78vh;
+          min-height: 520px;
+        }
+        .links a {
+          display: block;
+          margin: 10px 0;
+        }
+        .row a.vid {
+          display: block;
+          text-align: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Government-Aided Scholarship Awareness</h1>
+      <p>
+        <span class="long"
+          >Compulsory Community Engagement Project, Department of Computer
+          Science, Assam University, Silchar</span
+        ><span class="short">Assam University, Silchar</span>
+      </p>
+    </header>
+    <main>
+      <ol class="steps" id="steps">
+        <li><b>Step 1</b>Introduction</li>
+        <li><b>Step 2</b>Questionnaire 1</li>
+        <li><b>Step 3</b>Learn</li>
+        <li><b>Step 4</b>Questionnaire 2</li>
+      </ol>
+      <div class="mprog" aria-live="polite">
+        <div class="mtext">
+          <b id="mstep">Step 1 of 4</b><span id="mname">Introduction</span>
+        </div>
+        <div class="bar"><i id="mfill"></i></div>
+      </div>
+
+      <!-- STEP 1 -->
+      <section class="step show">
+        <h2>Welcome</h2>
+        <p>
+          Many government scholarships exist, but students often hear about them
+          late or are unsure how to apply. This short session will help you
+          learn about a few important schemes and how to apply safely online.
+        </p>
+        <div class="box">
+          <h3>What you will do (about 15 minutes)</h3>
+          <ul class="tick" style="margin-top: 8px">
+            <li>Answer a short questionnaire (before)</li>
+            <li>Read about five scholarship schemes</li>
+            <li>Answer the same kind of questions again (after)</li>
+          </ul>
+          <p style="margin: 0">
+            <b>This is not a test.</b> It will not affect your marks. Taking
+            part is voluntary, your answers are anonymous, and you can skip any
+            question or say “I don’t know”.
+          </p>
+        </div>
+        <p>
+          <b>Your code:</b> both questionnaires ask for a code (the first two
+          letters of your name plus your birth day, for example RA15). Use the
+          same code both times. Do not enter your real name, phone number or
+          Aadhaar.
+        </p>
+        <label class="chk"
+          ><input type="checkbox" id="consent" /> I understand this and agree to
+          take part.</label
+        >
+        <div class="nav">
+          <button class="btn" id="start" disabled>Start</button>
+        </div>
+      </section>
+
+      <!-- STEP 2 -->
+      <section class="step">
+        <h2>Questionnaire 1: before you learn</h2>
+        <p>
+          Answer honestly. It is fine to say “I don’t know”. Submit the form,
+          then tick the box below.
+        </p>
+        <div class="formwrap" id="form1"></div>
+        <label class="chk"
+          ><input type="checkbox" id="done1" /> I have submitted Questionnaire
+          1.</label
+        >
+        <div class="nav">
+          <button class="btn alt" data-go="0">Back</button
+          ><button class="btn" id="next1" disabled>Continue to learn</button>
+        </div>
+      </section>
+
+      <!-- STEP 3 -->
+      <section class="step">
+        <h2>Learn about five scholarships</h2>
+        <p>
+          Tap each scheme to read who can apply, what it gives and how to apply.
+          Amounts and rules change, so always confirm on the official portal.
+        </p>
+        <div id="schemes"></div>
+
+        <div class="box">
+          <h3>Keep these ready</h3>
+          <ul class="tick" style="margin-top: 8px">
+            <li>An Aadhaar-linked bank account</li>
+            <li>Your Class XII marksheet</li>
+            <li>An income certificate</li>
+            <li>
+              A domicile, caste or disability certificate, if your scheme needs
+              one
+            </li>
+          </ul>
+          <p style="margin: 0">
+            Most central schemes start with One-Time Registration (OTR) on the
+            National Scholarship Portal. Application windows open once a year.
+          </p>
+        </div>
+        <div class="box">
+          <h3>Stay safe from fake websites</h3>
+          <ul class="tick" style="margin-top: 8px">
+            <li>Real government websites end in <b>.gov.in</b>.</li>
+            <li>You never pay a fee to receive a government scholarship.</li>
+            <li>Never share your OTP with anyone.</li>
+            <li>Your college office can also help with state-level schemes.</li>
+          </ul>
+          <p class="links" style="margin: 0">
+            <a href="https://scholarships.gov.in" target="_blank" rel="noopener"
+              >National Scholarship Portal</a
+            >
+            <a href="https://www.ugc.gov.in" target="_blank" rel="noopener"
+              >UGC</a
+            >
+            <a href="https://www.aicte-india.org" target="_blank" rel="noopener"
+              >AICTE</a
+            >
+            <a href="https://depwd.gov.in" target="_blank" rel="noopener"
+              >DEPwD</a
+            >
+          </p>
+        </div>
+        <label class="chk"
+          ><input type="checkbox" id="done3" /> I have read this section.</label
+        >
+        <div class="nav">
+          <button class="btn alt" data-go="1">Back</button
+          ><button class="btn" id="next3" disabled>
+            Continue to Questionnaire 2
+          </button>
+        </div>
+      </section>
+
+      <!-- STEP 4 -->
+      <section class="step">
+        <h2>Questionnaire 2: after you learn</h2>
+        <p>
+          Please use the <b>same code</b> as before. Submit the form when you
+          finish.
+        </p>
+        <div class="formwrap" id="form2"></div>
+        <label class="chk"
+          ><input type="checkbox" id="done4" /> I have submitted Questionnaire
+          2.</label
+        >
+        <div class="box" id="thanks" style="display: none">
+          <h3>Thank you!</h3>
+          <p style="margin: 6px 0 0">
+            Your answers will help us understand scholarship awareness among
+            students. Please check the official portals before you apply.
+          </p>
+        </div>
+        <div class="nav"><button class="btn alt" data-go="2">Back</button></div>
+      </section>
+    </main>
+    <footer>
+      Information is for awareness only and may change. Benefits and eligibility
+      are subject to the latest official guidelines.
+    </footer>
+
+    <script>
+      // 1. Paste your Google Form "Send > Embed" links here (the src="..." part)
+      var FORM1_URL = "https://forms.gle/XoWR5Ju5dLBN5AmMA";
+      var FORM2_URL = "https://forms.gle/63qJS8diPRvk53cN9";
+
+      var SCHEMES = [
+        {
+          n: "Ishan Uday",
+          s: "UGC, for North Eastern Region students",
+          who: "Students from the North East, including Assam, admitted to the first year of a full-time degree course.",
+          gets: "About ₹8,000 a month for 10 months",
+          note: "Older notices list ₹5,400 or ₹7,800 a month, so confirm the current rate on the portal.",
+          inc: "Family income below ₹4.5 lakh a year.",
+          apply: "National Scholarship Portal (NSP).",
+          tags: [["Merit-based", "m"]],
+          ty: "Merit-based. Selected on merit, and a family income limit also applies.",
+          video: "https://youtu.be/u3utw145fi4?si=8wojrnbVR3zb8Imm",
+        },
+        {
+          n: "PM-USP CSSS",
+          s: "Ministry of Education, merit-based",
+          who: "Students in the top 20 percentile of their Class XII board, joining a regular degree course.",
+          gets: "About ₹12,000 a year at UG level",
+          note: "New applications do not open every year, so check whether they are open.",
+          inc: "Family income up to ₹4.5 lakh a year.",
+          apply: "National Scholarship Portal (NSP).",
+          tags: [["Merit-based", "m"]],
+          ty: "Merit-based. Selected on merit (top 20 percentile in the Class XII board), and a family income limit also applies.",
+          video: "https://youtu.be/ydSvSfUq3nw?si=GfwNMeD4Aub77AJJ",
+        },
+        {
+          n: "Post-Matric Scholarships",
+          s: "SC, ST, OBC and minority students",
+          who: "SC, ST, OBC and notified minority students studying after Class X, including UG.",
+          gets: "Fee reimbursement plus a monthly maintenance allowance",
+          note: "",
+          inc: "SC and ST: up to ₹2.5 lakh. Minority: up to ₹2 lakh, with at least 50% marks. OBC: check the latest guideline.",
+          apply: "National Scholarship Portal (NSP).",
+          tags: [["Welfare-based", "w"]],
+          ty: "Welfare-based. Based on category and family income, not a merit ranking.",
+          video: "https://youtu.be/goMnPxF5WRw?si=rx3rPctWiRNFV0i7",
+        },
+        {
+          n: "AICTE Pragati and Saksham",
+          s: "For technical degree and diploma courses",
+          who: "Pragati: girls (up to two per family). Saksham: students with 40% or more benchmark disability. Both for AICTE-approved courses, first year or lateral entry.",
+          gets: "₹50,000 a year",
+          note: "",
+          inc: "Family income up to ₹8 lakh a year.",
+          apply: "National Scholarship Portal (NSP).",
+          tags: [
+            ["Pragati: Merit-based", "m"],
+            ["Saksham: Welfare-based", "w"],
+          ],
+          ty: "Pragati is merit-based. Saksham is welfare-based.",
+          video: "https://youtu.be/fcRAezTF3Ko?si=ElF0tyV04JFTBFMG",
+        },
+        {
+          n: "Post-Matric Scholarship for Students with Disabilities",
+          s: "Department of Empowerment of Persons with Disabilities",
+          who: "Students with 40% or more benchmark disability, from Class XI onward, including UG.",
+          gets: "Monthly maintenance allowance, plus book allowance and fee reimbursement",
+          note: "",
+          inc: "Parents’ income up to ₹2.5 lakh a year.",
+          apply: "National Scholarship Portal (NSP).",
+          tags: [["Welfare-based", "w"]],
+          ty: "Welfare-based. Based on disability and family income, not on merit.",
+          video: "https://youtu.be/103ZM3oOHow?si=r-UfTg6EJCfh_u35",
+        },
+      ];
+
+      var box = document.getElementById("schemes"),
+        cards = [];
+      function setOpen(card, open) {
+        card.classList.toggle("open", open);
+        card
+          .querySelector(".head")
+          .setAttribute("aria-expanded", open ? "true" : "false");
+      }
+      SCHEMES.forEach(function (c, i) {
+        var el = document.createElement("div");
+        el.className = "card";
+        var tags = c.tags
+          .map(function (t) {
+            return '<span class="tag ' + t[1] + '">' + t[0] + "</span>";
+          })
+          .join("");
+        el.innerHTML =
+          '<button class="head" type="button" aria-expanded="false" aria-controls="p' +
+          i +
+          '"><span>' +
+          c.n +
+          "<small>" +
+          c.s +
+          '</small><span class="tags">' +
+          tags +
+          '</span></span><span class="chev" aria-hidden="true"></span></button>' +
+          '<div class="panel" id="p' +
+          i +
+          '"><div class="panel-in"><div class="rows">' +
+          '<div class="row"><b>Who</b><div>' +
+          c.who +
+          "</div></div>" +
+          '<div class="row"><b>Gets</b><div><span class="gets">' +
+          c.gets +
+          "</span>" +
+          (c.note ? '<br><span class="warn">' + c.note + "</span>" : "") +
+          "</div></div>" +
+          '<div class="row"><b>Income</b><div>' +
+          c.inc +
+          "</div></div>" +
+          '<div class="row"><b>Type</b><div>' +
+          c.ty +
+          "</div></div>" +
+          '<div class="row"><b>Apply</b><div>' +
+          c.apply +
+          "</div></div>" +
+          (c.video
+            ? '<div class="row"><b>Watch video</b><div><a class="vid" href="' +
+              c.video +
+              '" target="_blank" rel="noopener">\u25B6 Watch on YouTube</a></div></div>'
+            : "") +
+          "</div></div></div>";
+        el.querySelector(".head").addEventListener("click", function () {
+          var willOpen = !el.classList.contains("open");
+          cards.forEach(function (o) {
+            if (o !== el) setOpen(o, false);
+          });
+          setOpen(el, willOpen);
+          if (willOpen)
+            setTimeout(function () {
+              var r = el.getBoundingClientRect();
+              if (r.top < 0 || r.top > window.innerHeight * 0.5)
+                window.scrollTo({
+                  top: window.scrollY + r.top - 12,
+                  behavior: "smooth",
+                });
+            }, 430);
+        });
+        cards.push(el);
+        box.appendChild(el);
+      });
+
+      function embed(id, url, label) {
+        var el = document.getElementById(id);
+        if (!url) {
+          el.innerHTML =
+            '<div class="notice">' +
+            label +
+            " link not added yet. Open index.html in a text editor and paste your Google Form embed link in FORM1_URL / FORM2_URL.</div>";
+          return;
+        }
+        el.innerHTML =
+          '<iframe src="' +
+          url +
+          '" title="' +
+          label +
+          '" loading="lazy">Loading…</iframe><p style="margin-top:8px"><a href="' +
+          url +
+          '" target="_blank" rel="noopener" style="color:var(--teal);font-weight:600">Form not showing? Open it in a new tab.</a></p>';
+      }
+      embed("form1", FORM1_URL, "Questionnaire 1");
+      embed("form2", FORM2_URL, "Questionnaire 2");
+
+      var secs = document.querySelectorAll("section.step"),
+        tabs = document.querySelectorAll("#steps li");
+      function go(i) {
+        secs.forEach(function (s, k) {
+          s.classList.toggle("show", k === i);
+        });
+        tabs.forEach(function (t, k) {
+          t.className = k === i ? "on" : k < i ? "done" : "";
+        });
+        document.getElementById("mstep").textContent =
+          "Step " + (i + 1) + " of 4";
+        document.getElementById("mname").textContent = [
+          "Introduction",
+          "Questionnaire 1",
+          "Learn",
+          "Questionnaire 2",
+        ][i];
+        document.getElementById("mfill").style.width = (i + 1) * 25 + "%";
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+      function bind(chk, btn) {
+        var c = document.getElementById(chk),
+          b = document.getElementById(btn);
+        c.addEventListener("change", function () {
+          b.disabled = !c.checked;
+        });
+      }
+      bind("consent", "start");
+      bind("done1", "next1");
+      bind("done3", "next3");
+      document.getElementById("start").onclick = function () {
+        go(1);
+      };
+      document.getElementById("next1").onclick = function () {
+        go(2);
+      };
+      document.getElementById("next3").onclick = function () {
+        go(3);
+      };
+      document.getElementById("done4").addEventListener("change", function (e) {
+        document.getElementById("thanks").style.display = e.target.checked
+          ? "block"
+          : "none";
+      });
+      document.querySelectorAll("[data-go]").forEach(function (b) {
+        b.onclick = function () {
+          go(+b.dataset.go);
+        };
+      });
+      go(0);
+    </script>
+  </body>
+</html>
