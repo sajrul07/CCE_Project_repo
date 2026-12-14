@@ -1,0 +1,1629 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ScholarGuide 2026–27 — Government Scholarship Portal</title>
+
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Inter", "system-ui", "sans-serif"],
+              display: [
+                "Plus Jakarta Sans",
+                "Inter",
+                "system-ui",
+                "sans-serif",
+              ],
+            },
+            boxShadow: {
+              glass: "0 8px 32px rgba(15, 23, 42, 0.06)",
+              "glass-dark": "0 8px 32px rgba(0, 0, 0, 0.35)",
+            },
+          },
+        },
+      };
+    </script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+      /* Ambient Mesh Background */
+      .mesh-bg {
+        background-color: #f8fafc;
+        background-image:
+          radial-gradient(
+            at 10% 5%,
+            rgba(99, 102, 241, 0.14) 0px,
+            transparent 45%
+          ),
+          radial-gradient(
+            at 90% 10%,
+            rgba(6, 182, 212, 0.14) 0px,
+            transparent 45%
+          ),
+          radial-gradient(
+            at 50% 95%,
+            rgba(16, 185, 129, 0.1) 0px,
+            transparent 50%
+          );
+      }
+      .dark .mesh-bg {
+        background-color: #020617;
+        background-image:
+          radial-gradient(
+            at 10% 5%,
+            rgba(79, 70, 229, 0.22) 0px,
+            transparent 45%
+          ),
+          radial-gradient(
+            at 90% 10%,
+            rgba(8, 145, 178, 0.18) 0px,
+            transparent 45%
+          ),
+          radial-gradient(
+            at 50% 95%,
+            rgba(5, 150, 105, 0.12) 0px,
+            transparent 50%
+          );
+      }
+
+      /* Glassmorphism Cards */
+      .glass-card {
+        background: rgba(255, 255, 255, 0.78);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+      }
+      .dark .glass-card {
+        background: rgba(15, 23, 42, 0.72);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+      }
+
+      /* Watch Video Button Gradient */
+      .btn-watch {
+        background-image: linear-gradient(
+          135deg,
+          #4f46e5 0%,
+          #0ea5e9 55%,
+          #10b981 100%
+        );
+        background-size: 200% auto;
+        transition:
+          background-position 0.35s ease,
+          transform 0.2s ease,
+          box-shadow 0.25s ease;
+      }
+      .btn-watch:hover {
+        background-position: right center;
+        box-shadow: 0 10px 28px -6px rgba(79, 70, 229, 0.5);
+        transform: translateY(-1px);
+      }
+
+      /* Hide scrollbar for horizontal filter pills on mobile */
+      .no-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+      .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+    </style>
+  </head>
+
+  <body
+    class="mesh-bg min-h-screen text-slate-800 dark:text-slate-100 font-sans antialiased selection:bg-indigo-500 selection:text-white transition-colors duration-300"
+  >
+    <!-- ==================== 1. STICKY NAVBAR ==================== -->
+    <header
+      class="sticky top-0 z-40 glass-card border-b border-slate-200/80 dark:border-slate-800/80"
+    >
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16">
+          <!-- Brand -->
+          <a href="#" class="flex items-center gap-2.5 group">
+            <div
+              class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 via-cyan-500 to-emerald-500 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform"
+            >
+              <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+            </div>
+            <div class="flex items-center gap-2">
+              <span
+                class="font-display font-extrabold text-lg tracking-tight text-slate-900 dark:text-white"
+                >ScholarGuide</span
+              >
+              <span
+                class="px-2 py-0.5 text-[11px] font-bold rounded-full bg-indigo-100 dark:bg-indigo-500/20 text-indigo-700 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-500/30"
+                >2026–27</span
+              >
+            </div>
+          </a>
+
+          <!-- Desktop Navigation -->
+          <nav
+            class="hidden md:flex items-center gap-1 text-sm font-medium text-slate-600 dark:text-slate-300"
+          >
+            <a
+              href="#schemes"
+              class="px-3.5 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
+              >Schemes</a
+            >
+            <a
+              href="#otr-guide"
+              class="px-3.5 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
+              >NSP OTR Steps</a
+            >
+            <a
+              href="#checklist"
+              class="px-3.5 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
+              >Documents</a
+            >
+            <a
+              href="#roadmap"
+              class="px-3.5 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
+              >Class 9–12 Plan</a
+            >
+            <a
+              href="#quiz"
+              class="px-3.5 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
+              >Quick Quiz</a
+            >
+          </nav>
+
+          <!-- Actions: Theme Toggle + Mobile Menu -->
+          <div class="flex items-center gap-2">
+            <button
+              id="themeToggle"
+              type="button"
+              aria-label="Toggle dark mode"
+              class="p-2.5 rounded-xl bg-white/80 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-indigo-400 transition-colors"
+            >
+              <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
+              <i
+                data-lucide="sun"
+                class="w-4 h-4 hidden dark:block text-amber-400"
+              ></i>
+            </button>
+
+            <button
+              id="mobileMenuBtn"
+              type="button"
+              aria-label="Open menu"
+              class="md:hidden p-2.5 rounded-xl bg-white/80 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200"
+            >
+              <i data-lucide="menu" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div
+          id="mobileMenu"
+          class="hidden md:hidden pb-4 pt-2 border-t border-slate-200/80 dark:border-slate-800/80"
+        >
+          <div class="flex flex-col gap-1 text-sm font-medium">
+            <a
+              href="#schemes"
+              class="mobile-nav-link px-3 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800"
+              >All 6 Scholarship Guides</a
+            >
+            <a
+              href="#otr-guide"
+              class="mobile-nav-link px-3 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800"
+              >NSP OTR Application Steps</a
+            >
+            <a
+              href="#checklist"
+              class="mobile-nav-link px-3 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800"
+              >Document Readiness Checklist</a
+            >
+            <a
+              href="#roadmap"
+              class="mobile-nav-link px-3 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800"
+              >Class 9–12 Action Plan</a
+            >
+            <a
+              href="#quiz"
+              class="mobile-nav-link px-3 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800"
+              >Quick Knowledge Quiz</a
+            >
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-24">
+      <!-- ==================== 2. HERO SECTION ==================== -->
+      <section class="pt-10 sm:pt-14 pb-8">
+        <div class="text-center max-w-4xl mx-auto">
+          <!-- Live Status Pill -->
+          <div
+            class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/85 dark:bg-slate-900/85 border border-emerald-200/90 dark:border-emerald-500/30 shadow-sm mb-5"
+          >
+            <span class="relative flex h-2.5 w-2.5">
+              <span
+                class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"
+              ></span>
+              <span
+                class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"
+              ></span>
+            </span>
+            <span
+              class="text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200"
+            >
+              Updated for 2026–27 Cycle
+              <span class="mx-1 text-slate-300 dark:text-slate-600">•</span>
+              <strong class="text-emerald-700 dark:text-emerald-400"
+                >NSP Student Deadline: 31 Dec 2026</strong
+              >
+            </span>
+          </div>
+
+          <!-- Headline -->
+          <h1
+            class="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl tracking-tight text-slate-900 dark:text-white leading-[1.1] mb-4"
+          >
+            Your Complete Guide to <br class="hidden sm:inline" />
+            <span
+              class="bg-gradient-to-r from-indigo-600 via-cyan-500 to-emerald-500 bg-clip-text text-transparent"
+              >Government Scholarships.</span
+            >
+          </h1>
+
+          <!-- Subtitle -->
+          <p
+            class="text-sm sm:text-lg text-slate-600 dark:text-slate-300 max-w-2xl mx-auto leading-relaxed mb-6"
+          >
+            Six major central scholarships, two official portals, zero
+            confusion. Prepare your documents early and apply with confidence.
+          </p>
+
+          <!-- CTAs -->
+          <div
+            class="flex flex-col sm:flex-row items-center justify-center gap-3 mb-6"
+          >
+            <a
+              href="#schemes"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl bg-slate-900 dark:bg-indigo-600 text-white font-semibold text-sm sm:text-base shadow-lg hover:bg-indigo-600 dark:hover:bg-indigo-500 transition-all hover:-translate-y-0.5"
+            >
+              <span>Explore All 6 Schemes</span>
+              <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+            </a>
+            <a
+              href="#checklist"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl glass-card border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-100 font-semibold text-sm sm:text-base hover:border-indigo-300 dark:hover:border-indigo-500/50 transition-all"
+            >
+              <i
+                data-lucide="check-square"
+                class="w-4 h-4 text-emerald-500"
+              ></i>
+              <span>Check Document Readiness</span>
+            </a>
+          </div>
+
+          <!-- Slim Official Anti-Scam Notice Banner -->
+          <div
+            class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-slate-100/90 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800 text-xs sm:text-sm text-slate-600 dark:text-slate-300"
+          >
+            <i
+              data-lucide="shield-check"
+              class="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0"
+            ></i>
+            <span
+              >Official government scholarships on
+              <code class="font-semibold text-indigo-700 dark:text-indigo-300"
+                >.gov.in</code
+              >
+              portals never charge a registration fee.</span
+            >
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 3 & 4. SCHEMES FILTER + 6 SCHOLARSHIP GUIDES ==================== -->
+      <section id="schemes" class="scroll-mt-24 pt-4 pb-16">
+        <div
+          class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6"
+        >
+          <div>
+            <span
+              class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400"
+              >Updated 2026–27 Directory</span
+            >
+            <h2
+              class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 dark:text-white mt-1"
+            >
+              All 6 Government Scholarship Guides
+            </h2>
+          </div>
+          <p class="text-sm text-slate-500 dark:text-slate-400 max-w-md">
+            Filter by your current class, region, or stream. Click
+            <strong class="text-slate-700 dark:text-slate-200"
+              >Watch Video</strong
+            >
+            after any guide to watch a curated explainer directly on YouTube.
+          </p>
+        </div>
+
+        <!-- Search + Filter Bar -->
+        <div
+          class="glass-card rounded-2xl p-3 sm:p-4 border border-slate-200/80 dark:border-slate-800 shadow-glass dark:shadow-glass-dark mb-8"
+        >
+          <div
+            class="flex flex-col lg:flex-row gap-3 lg:items-center justify-between"
+          >
+            <!-- Search Input -->
+            <div class="relative flex-1">
+              <i
+                data-lucide="search"
+                class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+              ></i>
+              <input
+                id="schemeSearch"
+                type="text"
+                placeholder="Search by scheme, eligibility, income, or portal..."
+                class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-700 text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500 transition-all"
+              />
+            </div>
+
+            <!-- Filter Pills -->
+            <div
+              id="filterPills"
+              class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 lg:pb-0"
+            >
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Scholarship Cards Grid -->
+        <div id="schemesGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Empty Search State -->
+        <div
+          id="schemesEmpty"
+          class="hidden text-center py-14 glass-card rounded-3xl border border-slate-200 dark:border-slate-800"
+        >
+          <div
+            class="w-12 h-12 rounded-2xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center mx-auto mb-3 text-slate-400"
+          >
+            <i data-lucide="search-x" class="w-6 h-6"></i>
+          </div>
+          <h3
+            class="font-display font-bold text-lg text-slate-900 dark:text-white"
+          >
+            No matching scholarships found
+          </h3>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
+            Try clearing your search or selecting "All".
+          </p>
+        </div>
+
+        <!-- Helpful Callout for Classes 9-12 -->
+        <div
+          class="mt-8 glass-card rounded-2xl p-5 border-l-4 border-l-emerald-500 border border-slate-200/80 dark:border-slate-800 flex flex-col sm:flex-row items-start sm:items-center gap-4"
+        >
+          <div
+            class="w-10 h-10 rounded-xl bg-emerald-100 dark:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0"
+          >
+            <i data-lucide="megaphone" class="w-5 h-5"></i>
+          </div>
+          <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+            <strong class="text-slate-900 dark:text-white"
+              >Important Note for School Students:</strong
+            >
+            Class 11 &amp; 12 students can apply right now for
+            <strong>Post-Matric Scholarships</strong>. Classes 9 &amp; 10 should
+            check the <strong>Pre-Matric</strong> version and get certificates
+            made early. The other five schemes open right after Class 12.
+            <em
+              >(Bonus: AICTE Swanath also provides ₹50,000/yr on NSP for orphans
+              &amp; wards of martyred Armed Forces/CAPF personnel.)</em
+            >
+          </p>
+        </div>
+      </section>
+
+      <!-- ==================== 5. NSP OTR STEPPER GUIDE ==================== -->
+      <section id="otr-guide" class="scroll-mt-24 py-12">
+        <div class="mb-8">
+          <span
+            class="text-xs font-bold uppercase tracking-wider text-cyan-600 dark:text-cyan-400"
+            >Updated NSP Application Flow</span
+          >
+          <h2
+            class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 dark:text-white mt-1"
+          >
+            How to Apply on NSP (One-Time Registration)
+          </h2>
+          <p
+            class="text-sm sm:text-base text-slate-600 dark:text-slate-300 mt-2 max-w-3xl"
+          >
+            NSP replaced old registrations with a permanent
+            <strong>14-digit OTR ID</strong>. Follow these 5 steps
+            carefully—generating an OTR alone does <em>not</em> submit your
+            scholarship form!
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
+          <!-- Step 1 -->
+          <div
+            class="glass-card rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 flex flex-col justify-between"
+          >
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span
+                  class="px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-100 dark:bg-indigo-500/20 text-indigo-700 dark:text-indigo-300"
+                  >Step 01</span
+                >
+                <i data-lucide="user-plus" class="w-4 h-4 text-indigo-500"></i>
+              </div>
+              <h3
+                class="font-display font-bold text-base text-slate-900 dark:text-white mb-1.5"
+              >
+                Generate OTR ID
+              </h3>
+              <p
+                class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed"
+              >
+                Visit
+                <code class="text-indigo-600 dark:text-indigo-400 font-semibold"
+                  >scholarships.gov.in</code
+                >
+                → Apply for One-Time Registration using your active mobile
+                number and Aadhaar (or EID).
+              </p>
+            </div>
+          </div>
+
+          <!-- Step 2 -->
+          <div
+            class="glass-card rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 flex flex-col justify-between"
+          >
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span
+                  class="px-2.5 py-1 rounded-lg text-xs font-bold bg-cyan-100 dark:bg-cyan-500/20 text-cyan-700 dark:text-cyan-300"
+                  >Step 02</span
+                >
+                <i data-lucide="scan-face" class="w-4 h-4 text-cyan-500"></i>
+              </div>
+              <h3
+                class="font-display font-bold text-base text-slate-900 dark:text-white mb-1.5"
+              >
+                Face eKYC on App
+              </h3>
+              <p
+                class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed"
+              >
+                Download the <strong>NSP OTR App</strong> and
+                <strong>Aadhaar Face RD</strong> on Android to complete face
+                authentication and activate your 14-digit OTR ID.
+              </p>
+            </div>
+          </div>
+
+          <!-- Step 3 -->
+          <div
+            class="glass-card rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 flex flex-col justify-between"
+          >
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span
+                  class="px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300"
+                  >Step 03</span
+                >
+                <i data-lucide="file-edit" class="w-4 h-4 text-emerald-500"></i>
+              </div>
+              <h3
+                class="font-display font-bold text-base text-slate-900 dark:text-white mb-1.5"
+              >
+                Log In &amp; Fill Form
+              </h3>
+              <p
+                class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed"
+              >
+                Log back into NSP with your OTR ID &amp; password, enter
+                personal, academic, and bank details, and choose your eligible
+                scheme.
+              </p>
+            </div>
+          </div>
+
+          <!-- Step 4 -->
+          <div
+            class="glass-card rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 flex flex-col justify-between"
+          >
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span
+                  class="px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-100 dark:bg-amber-500/20 text-amber-700 dark:text-amber-300"
+                  >Step 04</span
+                >
+                <i
+                  data-lucide="upload-cloud"
+                  class="w-4 h-4 text-amber-500"
+                ></i>
+              </div>
+              <h3
+                class="font-display font-bold text-base text-slate-900 dark:text-white mb-1.5"
+              >
+                Upload &amp; Final Submit
+              </h3>
+              <p
+                class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed"
+              >
+                Upload clear scanned documents in the exact size/format
+                requested, click <strong>Final Submit</strong>, and save the
+                printed acknowledgement.
+              </p>
+            </div>
+          </div>
+
+          <!-- Step 5 -->
+          <div
+            class="glass-card rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 flex flex-col justify-between"
+          >
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span
+                  class="px-2.5 py-1 rounded-lg text-xs font-bold bg-violet-100 dark:bg-violet-500/20 text-violet-700 dark:text-violet-300"
+                  >Step 05</span
+                >
+                <i data-lucide="landmark" class="w-4 h-4 text-violet-500"></i>
+              </div>
+              <h3
+                class="font-display font-bold text-base text-slate-900 dark:text-white mb-1.5"
+              >
+                INO Verify &amp; DBT
+              </h3>
+              <p
+                class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed"
+              >
+                Follow up with your school/college Nodal Officer (INO) for
+                verification. Funds arrive directly via <strong>DBT</strong> in
+                your Aadhaar-seeded bank account.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 6. DOCUMENT READINESS CHECKLIST ==================== -->
+      <section id="checklist" class="scroll-mt-24 py-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Interactive Checklist Card -->
+          <div
+            class="lg:col-span-7 glass-card rounded-3xl p-6 sm:p-8 border border-slate-200/80 dark:border-slate-800 shadow-glass dark:shadow-glass-dark"
+          >
+            <div
+              class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5"
+            >
+              <div>
+                <span
+                  class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400"
+                  >Interactive Preparation Tool</span
+                >
+                <h2
+                  class="font-display font-extrabold text-2xl text-slate-900 dark:text-white mt-0.5"
+                >
+                  Document Readiness Checklist
+                </h2>
+              </div>
+              <button
+                id="resetChecklistBtn"
+                type="button"
+                class="self-start sm:self-auto inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+              >
+                <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                Reset
+              </button>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="mb-6">
+              <div
+                class="flex items-center justify-between text-xs font-semibold mb-2"
+              >
+                <span class="text-slate-600 dark:text-slate-300"
+                  >Your Readiness Score</span
+                >
+                <span
+                  id="checklistPercent"
+                  class="text-emerald-600 dark:text-emerald-400"
+                  >0% Ready (0/7)</span
+                >
+              </div>
+              <div
+                class="w-full h-2.5 rounded-full bg-slate-200/80 dark:bg-slate-800 overflow-hidden"
+              >
+                <div
+                  id="checklistBar"
+                  class="h-full rounded-full bg-gradient-to-r from-indigo-500 via-cyan-500 to-emerald-500 transition-all duration-300"
+                  style="width: 0%"
+                ></div>
+              </div>
+            </div>
+
+            <!-- Checklist Items -->
+            <div id="checklistItems" class="space-y-2.5">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Top 5 Mistakes to Avoid -->
+          <div
+            class="lg:col-span-5 glass-card rounded-3xl p-6 sm:p-8 border border-rose-200/70 dark:border-rose-500/25 shadow-glass dark:shadow-glass-dark"
+          >
+            <div class="flex items-center gap-3 mb-5">
+              <div
+                class="w-10 h-10 rounded-2xl bg-rose-100 dark:bg-rose-500/20 text-rose-600 dark:text-rose-400 flex items-center justify-center"
+              >
+                <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h3
+                  class="font-display font-extrabold text-xl text-slate-900 dark:text-white"
+                >
+                  Top 5 Mistakes to Avoid
+                </h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400">
+                  Common reasons applications get rejected
+                </p>
+              </div>
+            </div>
+
+            <ul class="space-y-3.5 text-sm text-slate-700 dark:text-slate-300">
+              <li class="flex items-start gap-3">
+                <span
+                  class="w-6 h-6 rounded-lg bg-rose-100 dark:bg-rose-500/20 text-rose-600 dark:text-rose-400 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5"
+                  >1</span
+                >
+                <span
+                  ><strong>Stopping at OTR:</strong> Generating a 14-digit OTR
+                  ID does not apply for a scholarship—you must log in and submit
+                  the scheme form.</span
+                >
+              </li>
+              <li class="flex items-start gap-3">
+                <span
+                  class="w-6 h-6 rounded-lg bg-rose-100 dark:bg-rose-500/20 text-rose-600 dark:text-rose-400 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5"
+                  >2</span
+                >
+                <span
+                  ><strong>Name / DOB Mismatch:</strong> Your name and date of
+                  birth must match identically across Aadhaar, Class 10
+                  marksheet, and bank passbook.</span
+                >
+              </li>
+              <li class="flex items-start gap-3">
+                <span
+                  class="w-6 h-6 rounded-lg bg-rose-100 dark:bg-rose-500/20 text-rose-600 dark:text-rose-400 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5"
+                  >3</span
+                >
+                <span
+                  ><strong>Unseeded Bank Account:</strong> Your own bank account
+                  must be <strong>Aadhaar-seeded for DBT</strong> (avoid parent
+                  or joint accounts).</span
+                >
+              </li>
+              <li class="flex items-start gap-3">
+                <span
+                  class="w-6 h-6 rounded-lg bg-rose-100 dark:bg-rose-500/20 text-rose-600 dark:text-rose-400 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5"
+                  >4</span
+                >
+                <span
+                  ><strong>Expired Income Certificate:</strong> Income
+                  certificates older than 1 year are rejected during
+                  verification.</span
+                >
+              </li>
+              <li class="flex items-start gap-3">
+                <span
+                  class="w-6 h-6 rounded-lg bg-rose-100 dark:bg-rose-500/20 text-rose-600 dark:text-rose-400 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5"
+                  >5</span
+                >
+                <span
+                  ><strong>Skipping Verification or Renewal:</strong> Always
+                  follow up with your Institute Nodal Officer and renew every
+                  academic year.</span
+                >
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 7. CLASS 9–12 ACTION ROADMAP ==================== -->
+      <section id="roadmap" class="scroll-mt-24 py-12">
+        <div class="mb-8">
+          <span
+            class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400"
+            >Start Early</span
+          >
+          <h2
+            class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 dark:text-white mt-1"
+          >
+            Class 9–12 Action Plan
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Classes 9-10 -->
+          <div
+            class="glass-card rounded-3xl p-6 border border-slate-200/80 dark:border-slate-800 relative overflow-hidden"
+          >
+            <div
+              class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-100 dark:bg-indigo-500/20 text-indigo-700 dark:text-indigo-300 text-xs font-bold mb-4"
+            >
+              Classes 9–10
+            </div>
+            <h3
+              class="font-display font-bold text-xl text-slate-900 dark:text-white mb-2"
+            >
+              Build Foundations
+            </h3>
+            <p
+              class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed"
+            >
+              Focus on strong marks. Get your
+              <strong>caste, income, and domicile (PRC) certificates</strong>
+              made. Open a student bank account and link/seed it with Aadhaar.
+              Check <strong>Pre-Matric</strong> eligibility.
+            </p>
+          </div>
+
+          <!-- Class 11 -->
+          <div
+            class="glass-card rounded-3xl p-6 border border-slate-200/80 dark:border-slate-800 relative overflow-hidden"
+          >
+            <div
+              class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-100 dark:bg-cyan-500/20 text-cyan-700 dark:text-cyan-300 text-xs font-bold mb-4"
+            >
+              Class 11
+            </div>
+            <h3
+              class="font-display font-bold text-xl text-slate-900 dark:text-white mb-2"
+            >
+              Apply &amp; Plan Stream
+            </h3>
+            <p
+              class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed"
+            >
+              Apply for the <strong>Post-Matric Scholarship</strong> this year
+              if eligible. Choose your stream (Science, Arts, or Commerce)
+              keeping target college degrees and scholarship criteria in mind.
+            </p>
+          </div>
+
+          <!-- Class 12 -->
+          <div
+            class="glass-card rounded-3xl p-6 border border-slate-200/80 dark:border-slate-800 relative overflow-hidden"
+          >
+            <div
+              class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 text-xs font-bold mb-4"
+            >
+              Class 12
+            </div>
+            <h3
+              class="font-display font-bold text-xl text-slate-900 dark:text-white mb-2"
+            >
+              Board Marks &amp; Apply Fast
+            </h3>
+            <p
+              class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed"
+            >
+              Board scores decide
+              <strong>INSPIRE-SHE, PM-USP, and Ishan Uday</strong>. Refresh your
+              income certificate <em>before</em> results come out, generate your
+              NSP OTR early, and apply right after college admission.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 8. QUICK KNOWLEDGE QUIZ ==================== -->
+      <section id="quiz" class="scroll-mt-24 py-12">
+        <div
+          class="glass-card rounded-3xl p-6 sm:p-8 border border-slate-200/80 dark:border-slate-800 shadow-glass dark:shadow-glass-dark"
+        >
+          <div
+            class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6"
+          >
+            <div>
+              <span
+                class="text-xs font-bold uppercase tracking-wider text-violet-600 dark:text-violet-400"
+                >2-Minute Recap</span
+              >
+              <h2
+                class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 dark:text-white mt-1"
+              >
+                Quick Knowledge Quiz
+              </h2>
+            </div>
+            <div class="flex items-center gap-3">
+              <span
+                id="quizScoreBadge"
+                class="px-3.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold text-slate-700 dark:text-slate-200"
+              >
+                Score: 0 / 4
+              </span>
+              <button
+                id="resetQuizBtn"
+                type="button"
+                class="px-3.5 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+              >
+                Retry Quiz
+              </button>
+            </div>
+          </div>
+
+          <div id="quizContainer" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ==================== 9. FOOTER ==================== -->
+    <footer
+      class="border-t border-slate-200/80 dark:border-slate-800 bg-white/70 dark:bg-slate-950/70 backdrop-blur-md"
+    >
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        <div
+          class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-8 border-b border-slate-200/80 dark:border-slate-800"
+        >
+          <div>
+            <div class="flex items-center gap-2 mb-2">
+              <div
+                class="w-7 h-7 rounded-lg bg-gradient-to-br from-indigo-600 to-emerald-500 flex items-center justify-center text-white"
+              >
+                <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+              </div>
+              <span
+                class="font-display font-extrabold text-base text-slate-900 dark:text-white"
+                >ScholarGuide 2026–27</span
+              >
+            </div>
+            <p class="text-xs text-slate-500 dark:text-slate-400 max-w-md">
+              Student awareness resource for Classes 9–12. Always verify current
+              notifications, eligibility rules, and deadlines directly on
+              official government portals.
+            </p>
+          </div>
+
+          <!-- Official Portal Links -->
+          <div class="flex flex-wrap gap-2">
+            <a
+              href="https://scholarships.gov.in/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
+              >scholarships.gov.in</a
+            >
+            <a
+              href="https://online-inspire.gov.in/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
+              >online-inspire.gov.in</a
+            >
+            <a
+              href="https://www.ugc.gov.in/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
+              >ugc.gov.in</a
+            >
+            <a
+              href="https://aicte.gov.in/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
+              >aicte.gov.in</a
+            >
+            <a
+              href="https://www.myscheme.gov.in/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
+              >myscheme.gov.in</a
+            >
+          </div>
+        </div>
+
+        <div
+          class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400"
+        >
+          <p>
+            Disclaimer: Scholarship amounts, income caps, and deadlines may be
+            updated by respective ministries or state governments.
+          </p>
+          <p class="font-medium">
+            Always verify
+            <span class="text-emerald-600 dark:text-emerald-400">.gov.in</span>
+            /
+            <span class="text-emerald-600 dark:text-emerald-400">.nic.in</span>
+            domains.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div
+      id="toast"
+      class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-sm font-medium shadow-xl"
+    >
+      <i
+        data-lucide="info"
+        class="w-4 h-4 text-cyan-400 dark:text-indigo-600"
+      ></i>
+      <span id="toastMsg">Notification</span>
+    </div>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+      // =========================================================================
+      // CURATED YOUTUBE VIDEO LINKS — Paste your authentic YouTube URLs here!
+      // Every "Watch Video" button opens the link below directly in YouTube.
+      // =========================================================================
+      const VIDEO_LINKS = {
+        ishanUday: "https://youtu.be/u3utw145fi4?si=daGrn2_yAnSs8Nh8", // Replace with your curated YouTube video URL, e.g. https://youtu.be/YOUR_VIDEO_ID
+        inspireShe:
+          "https://www.youtube.com/live/kdOAdAhMqBQ?si=9oRV7g9WNSu7rksB", // Replace with your curated YouTube video URL, e.g. https://youtu.be/YOUR_VIDEO_ID
+        pmUsp:
+          "https://youtu.be/U8kXPwLX2Rs?si=1Dqd5uzxCTzgqiWZ", // Replace with your curated YouTube video URL, e.g. https://youtu.be/YOUR_VIDEO_ID
+        aictePragati:
+          "https://youtu.be/fLLQ8UCTnUY?si=eDh50PCyqTAKXQdQ", // Replace with your curated YouTube video URL, e.g. https://youtu.be/YOUR_VIDEO_ID
+        aicteSaksham:
+          "https://youtu.be/DiAgexDqkIU?si=OQW7RKUQXLB9hDOE", // Replace with your curated YouTube video URL, e.g. https://youtu.be/YOUR_VIDEO_ID
+        postMatric:
+          "https://www.youtube.com/results?search_query=Post+Matric+Scholarship+SC+ST+OBC+NSP+2026", // Replace with your curated YouTube video URL, e.g. https://youtu.be/YOUR_VIDEO_ID
+      };
+
+      // ---------- 1. SCHOLARSHIP DATA (UPDATED 2026–27) ----------
+      const SCHOLARSHIPS = [
+        {
+          id: "ishan-uday",
+          name: "Ishan Uday Special Scholarship",
+          agency: "UGC (North East Region)",
+          tags: ["After Class 12", "North East"],
+          amount: "₹80,000 / year",
+          amountSub: "₹8,000/month × 10 months (revised flat UGC rate)",
+          deadline: "NSP Deadline: 31 Dec 2026",
+          deadlineNote: "Institute verification till 15 Jan 2027",
+          eligibility:
+            "North East Region (NER) domicile students who passed Class 12 from an NER school and are in the 1st year of a regular full-time UG degree (general, technical, or medical; no distance/diploma/management quota). 10,000 slots/year.",
+          income: "Up to ₹4.50 lakh / year",
+          documents: [
+            "Aadhaar",
+            "NER Domicile / PRC Certificate",
+            "Income Certificate (<1 yr)",
+            "Class 12 Marksheet",
+            "Admission Proof",
+            "Aadhaar-seeded Bank Passbook",
+          ],
+          steps:
+            "Generate 14-digit OTR on NSP → Log in & select Ishan Uday → Upload documents & Final Submit → Get verified by your college Nodal Officer.",
+          portalName: "scholarships.gov.in (NSP)",
+          portalUrl: "https://scholarships.gov.in/",
+          infoUrl: "https://www.ugc.gov.in/Scholarships/stu_Scholarship5",
+          videoUrl: VIDEO_LINKS.ishanUday,
+        },
+        {
+          id: "inspire-she",
+          name: "INSPIRE-SHE Scholarship",
+          agency: "Dept. of Science & Technology (DST)",
+          tags: ["After Class 12", "Basic Science"],
+          amount: "₹80,000 / year",
+          amountSub: "₹5,000/month + ₹20,000 summer research grant",
+          deadline: "Dedicated INSPIRE Portal",
+          deadlineNote: "Apply same year as Class 12 (no gap year)",
+          eligibility:
+            "Top 1% in Class 12 board exams (or top 10,000 JEE/NEET rank), aged 17–22, studying B.Sc., B.S., or Integrated M.Sc. in Natural/Basic Sciences. No gap year allowed. 12,000 slots/year.",
+          income: "No income limit (100% merit-based)",
+          documents: [
+            "Class 12 Marksheet",
+            "Admission / Endorsement Proof",
+            "Aadhaar",
+            "SBI Savings Account (student’s own name)",
+            "Category Certificate (if applicable)",
+          ],
+          steps:
+            "Register on online-inspire.gov.in after Class 12 results → Fill form & upload documents → Submit within announced dates → Complete 6–8 week summer project for ₹20k mentorship grant.",
+          portalName: "online-inspire.gov.in",
+          portalUrl: "https://online-inspire.gov.in/",
+          infoUrl: "https://online-inspire.gov.in/",
+          videoUrl: VIDEO_LINKS.inspireShe,
+        },
+        {
+          id: "pm-usp",
+          name: "PM-USP Central Sector Scholarship",
+          agency: "Ministry of Education (MoE)",
+          tags: ["After Class 12"],
+          amount: "₹12,000 – ₹20,000 / yr",
+          amountSub: "₹12,000/yr (Years 1–3) • ₹20,000/yr (Years 4–5 / PG)",
+          deadline: "NSP Deadline: 31 Dec 2026",
+          deadlineNote: "Must renew every year on NSP",
+          eligibility:
+            "Above 80th percentile in Class 12 in relevant stream, enrolled in a regular full-time college degree, not availing any other scholarship (no gap year or diploma).",
+          income: "Up to ₹4.50 lakh / year",
+          documents: [
+            "Class 12 Marksheet",
+            "Income Certificate (<1 yr)",
+            "Aadhaar",
+            "Aadhaar-seeded Bank Account",
+            "Admission Proof",
+          ],
+          steps:
+            "Complete NSP OTR → Log in & choose PM-USP Central Sector Scheme → Fill academic/bank details → Upload documents & Final Submit → Renew annually.",
+          portalName: "scholarships.gov.in (NSP)",
+          portalUrl: "https://scholarships.gov.in/",
+          infoUrl: "https://scholarships.gov.in/Students",
+          videoUrl: VIDEO_LINKS.pmUsp,
+        },
+        {
+          id: "aicte-pragati",
+          name: "AICTE Pragati Scholarship (Girls)",
+          agency: "AICTE",
+          tags: ["After Class 12", "Technical"],
+          amount: "₹50,000 / year",
+          amountSub: "For the full duration of the technical course",
+          deadline: "NSP Deadline: 31 Dec 2026",
+          deadlineNote: "College must be AICTE-approved",
+          eligibility:
+            "Girl students admitted to 1st year (or 2nd year lateral entry) of an AICTE-approved technical degree or diploma. Maximum 2 girls per family.",
+          income: "Up to ₹8.00 lakh / year",
+          documents: [
+            "Aadhaar",
+            "Income Certificate (<1 yr)",
+            "Class 10 & 12 Marksheets",
+            "Admission Letter & Fee Receipt",
+            "Bank Passbook",
+            "Category Certificate (if applicable)",
+          ],
+          steps:
+            "Confirm your engineering/polytechnic college is AICTE-approved → Complete NSP OTR → Apply under AICTE Pragati → Get verified by your institute.",
+          portalName: "scholarships.gov.in (NSP)",
+          portalUrl: "https://scholarships.gov.in/",
+          infoUrl: "https://aicte.gov.in/schemes/students-development-schemes",
+          videoUrl: VIDEO_LINKS.aictePragati,
+        },
+        {
+          id: "aicte-saksham",
+          name: "AICTE Saksham Scholarship (PwD)",
+          agency: "AICTE",
+          tags: ["After Class 12", "Technical"],
+          amount: "₹50,000 / year",
+          amountSub: "For the full duration of the technical course",
+          deadline: "NSP Deadline: 31 Dec 2026",
+          deadlineNote: "Get UDID card / disability certificate early",
+          eligibility:
+            "Students with 40% or more disability admitted to 1st year (or 2nd year lateral entry) of an AICTE-approved technical degree or diploma.",
+          income: "Up to ₹8.00 lakh / year",
+          documents: [
+            "Same as AICTE Pragati",
+            "Valid Disability Certificate (40%+) or UDID Card",
+          ],
+          steps:
+            "Obtain Disability Certificate or UDID card early → Complete NSP OTR → Select AICTE Saksham → Upload documents & Final Submit → Institute verification.",
+          portalName: "scholarships.gov.in (NSP)",
+          portalUrl: "https://scholarships.gov.in/",
+          infoUrl: "https://fellowship.aicte.gov.in/",
+          videoUrl: VIDEO_LINKS.aicteSaksham,
+        },
+        {
+          id: "post-matric",
+          name: "Central Post-Matric Scholarship",
+          agency: "SC / ST / OBC / Minority Schemes",
+          tags: ["Class 11–12"],
+          amount: "Fees + Monthly Allowance",
+          amountSub: "Compulsory non-refundable fees + maintenance allowance",
+          deadline: "Open for Class 11–12 Now",
+          deadlineNote: "Check NSP or respective State Portal",
+          eligibility:
+            "Students from Class 11 up to higher studies in recognized institutions (separate schemes for SC, ST, OBC, and Minorities; Class 9–10 students should check Pre-Matric).",
+          income: "Up to ₹2.50 lakh / yr (₹2 lakh Minority)",
+          documents: [
+            "Caste Certificate",
+            "Income Certificate (<1 yr)",
+            "Aadhaar",
+            "Class 10 & Previous Marksheets",
+            "Bonafide / Fee Receipt",
+            "Aadhaar-seeded Bank Passbook",
+          ],
+          steps:
+            "Complete NSP OTR (or register on your State Scholarship Portal if directed) → Fill details & upload documents → School Nodal Officer verifies → Receive funds via DBT.",
+          portalName: "scholarships.gov.in / State Portal",
+          portalUrl: "https://scholarships.gov.in/",
+          infoUrl: "https://scholarships.gov.in/Students",
+          videoUrl: VIDEO_LINKS.postMatric,
+        },
+      ];
+
+      const FILTER_OPTIONS = [
+        "All",
+        "After Class 12",
+        "Class 11–12",
+        "North East",
+        "Technical",
+        "Basic Science",
+      ];
+
+      const CHECKLIST_DATA = [
+        {
+          id: "doc-aadhaar",
+          label: "Aadhaar Card linked to active mobile number",
+          hint: "Exact same name & DOB as Class 10 marksheet",
+        },
+        {
+          id: "doc-bank",
+          label: "Student’s own bank account (Aadhaar-seeded for DBT)",
+          hint: "SBI savings account required if targeting INSPIRE-SHE",
+        },
+        {
+          id: "doc-marks",
+          label: "Class 10 & Class 12 Marksheets",
+          hint: "Keep clear PDF scans ready",
+        },
+        {
+          id: "doc-income",
+          label: "Valid Income Certificate (less than 1 year old)",
+          hint: "Issued by competent state revenue authority",
+        },
+        {
+          id: "doc-domicile",
+          label: "Domicile / PRC Certificate",
+          hint: "Mandatory for Ishan Uday (North East) & state schemes",
+        },
+        {
+          id: "doc-category",
+          label: "Caste / Disability (UDID) Certificate (if applicable)",
+          hint: "Apply early—UDID & caste certificates take time",
+        },
+        {
+          id: "doc-admission",
+          label: "Admission Letter, Bonafide & Fee Receipt + Photo/Sign",
+          hint: "Needed immediately after school/college admission",
+        },
+      ];
+
+      const QUIZ_DATA = [
+        {
+          q: "1. Which scheme requires being in the top 1% of Class 12 boards?",
+          options: ["Ishan Uday", "INSPIRE-SHE", "PM-USP Central Sector"],
+          correct: 1,
+        },
+        {
+          q: "2. Which scholarship is exclusively for girl students in technical courses?",
+          options: [
+            "AICTE Pragati",
+            "AICTE Saksham",
+            "Post-Matric Scholarship",
+          ],
+          correct: 0,
+        },
+        {
+          q: "3. Which scheme can eligible Class 11 & 12 students apply for right now?",
+          options: [
+            "Ishan Uday",
+            "Post-Matric Scholarship",
+            "PM-USP Central Sector",
+          ],
+          correct: 1,
+        },
+        {
+          q: "4. What must you complete first on NSP before filling any scheme form?",
+          options: [
+            "Pay a ₹100 fee",
+            "One-Time Registration (OTR)",
+            "Open a joint account",
+          ],
+          correct: 1,
+        },
+      ];
+
+      // ---------- 2. STATE ----------
+      let activeFilter = "All";
+      let searchQuery = "";
+      let quizAnswers = {};
+      let checkedDocs = {};
+      let toastTimer = null;
+
+      // Safe localStorage helpers
+      function loadSavedState() {
+        try {
+          const savedDocs = localStorage.getItem("sg_checked_docs");
+          if (savedDocs) checkedDocs = JSON.parse(savedDocs);
+        } catch (err) {
+          console.warn("Could not read saved checklist state:", err);
+        }
+      }
+
+      function saveChecklistState() {
+        try {
+          localStorage.setItem("sg_checked_docs", JSON.stringify(checkedDocs));
+        } catch (err) {
+          console.warn("Could not save checklist state:", err);
+        }
+      }
+
+      // ---------- 3. TOAST NOTIFICATION ----------
+      function showToast(message) {
+        const toast = document.getElementById("toast");
+        const toastMsg = document.getElementById("toastMsg");
+        if (!toast || !toastMsg) return;
+
+        toastMsg.textContent = message;
+        toast.classList.remove("hidden");
+        toast.classList.add("flex");
+
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.add("hidden");
+          toast.classList.remove("flex");
+        }, 2800);
+      }
+
+      // ---------- 4. THEME & MOBILE MENU ----------
+      function initTheme() {
+        let savedTheme = null;
+        try {
+          savedTheme = localStorage.getItem("sg_theme");
+        } catch (e) {}
+
+        const prefersDark =
+          window.matchMedia &&
+          window.matchMedia("(prefers-color-scheme: dark)").matches;
+        if (savedTheme === "dark" || (!savedTheme && prefersDark)) {
+          document.documentElement.classList.add("dark");
+        }
+
+        const toggleBtn = document.getElementById("themeToggle");
+        if (toggleBtn) {
+          toggleBtn.addEventListener("click", () => {
+            const isDark = document.documentElement.classList.toggle("dark");
+            try {
+              localStorage.setItem("sg_theme", isDark ? "dark" : "light");
+            } catch (e) {}
+          });
+        }
+      }
+
+      function initMobileMenu() {
+        const btn = document.getElementById("mobileMenuBtn");
+        const menu = document.getElementById("mobileMenu");
+        if (!btn || !menu) return;
+
+        btn.addEventListener("click", () => {
+          menu.classList.toggle("hidden");
+        });
+
+        document.querySelectorAll(".mobile-nav-link").forEach((link) => {
+          link.addEventListener("click", () => {
+            menu.classList.add("hidden");
+          });
+        });
+      }
+
+      // ---------- 5. FILTERS & SCHOLARSHIP CARDS ----------
+      function renderFilterPills() {
+        const container = document.getElementById("filterPills");
+        if (!container) return;
+
+        container.innerHTML = FILTER_OPTIONS.map((opt) => {
+          const isActive = opt === activeFilter;
+          const classes = isActive
+            ? "bg-slate-900 dark:bg-indigo-600 text-white border-transparent shadow-sm"
+            : "bg-white/80 dark:bg-slate-900/70 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-indigo-400";
+
+          return `
+          <button
+            type="button"
+            data-filter="${opt}"
+            class="filter-pill whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all ${classes}"
+          >
+            ${opt}
+          </button>
+        `;
+        }).join("");
+
+        container.querySelectorAll(".filter-pill").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            activeFilter = btn.getAttribute("data-filter");
+            renderFilterPills();
+            renderSchemes();
+          });
+        });
+      }
+
+      function renderSchemes() {
+        const grid = document.getElementById("schemesGrid");
+        const empty = document.getElementById("schemesEmpty");
+        if (!grid || !empty) return;
+
+        const q = searchQuery.trim().toLowerCase();
+
+        const filtered = SCHOLARSHIPS.filter((s) => {
+          const matchesFilter =
+            activeFilter === "All" || s.tags.includes(activeFilter);
+          const searchable =
+            `${s.name} ${s.agency} ${s.eligibility} ${s.income} ${s.amount} ${s.portalName} ${s.tags.join(" ")}`.toLowerCase();
+          const matchesSearch = !q || searchable.includes(q);
+          return matchesFilter && matchesSearch;
+        });
+
+        if (filtered.length === 0) {
+          grid.innerHTML = "";
+          empty.classList.remove("hidden");
+          return;
+        }
+
+        empty.classList.add("hidden");
+        grid.innerHTML = filtered
+          .map((s) => {
+            const tagBadges = s.tags
+              .map(
+                (t) => `
+          <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-indigo-50 dark:bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-500/30">
+            ${t}
+          </span>
+        `,
+              )
+              .join("");
+
+            const docPills = s.documents
+              .map(
+                (d) => `
+          <span class="px-2.5 py-1 rounded-lg text-[11px] font-medium bg-slate-100/90 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300">
+            ${d}
+          </span>
+        `,
+              )
+              .join("");
+
+            return `
+          <article class="glass-card rounded-3xl p-6 border border-slate-200/80 dark:border-slate-800 shadow-glass dark:shadow-glass-dark hover:border-indigo-300/80 dark:hover:border-indigo-500/40 transition-all flex flex-col justify-between">
+            <div>
+              <!-- Header -->
+              <div class="flex flex-wrap items-start justify-between gap-2 mb-3">
+                <div>
+                  <p class="text-xs font-semibold text-slate-500 dark:text-slate-400">${s.agency}</p>
+                  <h3 class="font-display font-extrabold text-xl text-slate-900 dark:text-white mt-0.5">${s.name}</h3>
+                </div>
+                <div class="flex flex-wrap gap-1.5">${tagBadges}</div>
+              </div>
+
+              <!-- Highlight Metrics -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 my-4">
+                <div class="rounded-2xl p-3.5 bg-emerald-50/80 dark:bg-emerald-500/10 border border-emerald-200/70 dark:border-emerald-500/20">
+                  <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">Scholarship Amount</p>
+                  <p class="font-display font-extrabold text-lg text-slate-900 dark:text-white mt-0.5">${s.amount}</p>
+                  <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-0.5">${s.amountSub}</p>
+                </div>
+
+                <div class="rounded-2xl p-3.5 bg-slate-100/80 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70">
+                  <p class="text-[11px] font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-400">Income Limit &amp; Timeline</p>
+                  <p class="font-semibold text-sm text-slate-900 dark:text-white mt-0.5">${s.income}</p>
+                  <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-0.5">${s.deadline} • ${s.deadlineNote}</p>
+                </div>
+              </div>
+
+              <!-- Eligibility -->
+              <div class="space-y-3 text-sm">
+                <div>
+                  <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Who Can Apply</h4>
+                  <p class="text-slate-700 dark:text-slate-300 leading-relaxed">${s.eligibility}</p>
+                </div>
+
+                <div>
+                  <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Key Documents</h4>
+                  <div class="flex flex-wrap gap-1.5">${docPills}</div>
+                </div>
+
+                <div>
+                  <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">How to Apply</h4>
+                  <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">${s.steps}</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card Footer: Official Portal + Direct "Watch Video" YouTube Link -->
+            <div class="mt-6 pt-4 border-t border-slate-200/70 dark:border-slate-800 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+              <a href="${s.infoUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                Official Portal
+              </a>
+
+              <a
+                href="${s.videoUrl}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-watch inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold text-white shadow-md"
+              >
+                <i data-lucide="youtube" class="w-4 h-4"></i>
+                <span>Watch Video</span>
+              </a>
+            </div>
+          </article>
+        `;
+          })
+          .join("");
+
+        if (window.lucide) lucide.createIcons();
+      }
+
+      // ---------- 6. DOCUMENT CHECKLIST ----------
+      function renderChecklist() {
+        const container = document.getElementById("checklistItems");
+        const percentEl = document.getElementById("checklistPercent");
+        const barEl = document.getElementById("checklistBar");
+        if (!container || !percentEl || !barEl) return;
+
+        const total = CHECKLIST_DATA.length;
+        const done = CHECKLIST_DATA.filter(
+          (item) => checkedDocs[item.id],
+        ).length;
+        const pct = Math.round((done / total) * 100);
+
+        percentEl.textContent = `${pct}% Ready (${done}/${total})`;
+        barEl.style.width = `${pct}%`;
+
+        container.innerHTML = CHECKLIST_DATA.map((item) => {
+          const isChecked = !!checkedDocs[item.id];
+          return `
+          <label class="flex items-start gap-3 p-3.5 rounded-2xl border cursor-pointer transition-all ${
+            isChecked
+              ? "bg-emerald-50/70 dark:bg-emerald-500/10 border-emerald-300/80 dark:border-emerald-500/30"
+              : "bg-white/60 dark:bg-slate-900/50 border-slate-200/80 dark:border-slate-800 hover:border-indigo-300 dark:hover:border-indigo-500/40"
+          }">
+            <input
+              type="checkbox"
+              data-doc-id="${item.id}"
+              ${isChecked ? "checked" : ""}
+              class="doc-checkbox mt-1 w-4 h-4 rounded accent-emerald-600 cursor-pointer shrink-0"
+            />
+            <div class="flex-1">
+              <p class="text-sm font-semibold ${isChecked ? "line-through text-slate-500 dark:text-slate-400" : "text-slate-800 dark:text-slate-100"}">${item.label}</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">${item.hint}</p>
+            </div>
+          </label>
+        `;
+        }).join("");
+
+        container.querySelectorAll(".doc-checkbox").forEach((box) => {
+          box.addEventListener("change", (e) => {
+            const id = e.target.getAttribute("data-doc-id");
+            checkedDocs[id] = e.target.checked;
+            saveChecklistState();
+            renderChecklist();
+          });
+        });
+      }
+
+      // ---------- 7. INTERACTIVE QUIZ ----------
+      function renderQuiz() {
+        const container = document.getElementById("quizContainer");
+        const scoreBadge = document.getElementById("quizScoreBadge");
+        if (!container || !scoreBadge) return;
+
+        let score = 0;
+        QUIZ_DATA.forEach((item, idx) => {
+          if (quizAnswers[idx] === item.correct) score++;
+        });
+        scoreBadge.textContent = `Score: ${score} / ${QUIZ_DATA.length}`;
+
+        container.innerHTML = QUIZ_DATA.map((item, qIdx) => {
+          const chosen = quizAnswers[qIdx];
+          const answered = chosen !== undefined;
+
+          const optionsHtml = item.options
+            .map((opt, oIdx) => {
+              let btnClass =
+                "bg-white/80 dark:bg-slate-900/70 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-indigo-400";
+              if (answered) {
+                if (oIdx === item.correct) {
+                  btnClass =
+                    "bg-emerald-50 dark:bg-emerald-500/20 border-emerald-500 text-emerald-800 dark:text-emerald-200 font-semibold";
+                } else if (oIdx === chosen) {
+                  btnClass =
+                    "bg-rose-50 dark:bg-rose-500/20 border-rose-500 text-rose-800 dark:text-rose-200";
+                } else {
+                  btnClass =
+                    "bg-white/40 dark:bg-slate-900/40 border-slate-200/60 dark:border-slate-800 text-slate-400";
+                }
+              }
+
+              return `
+            <button
+              type="button"
+              data-q="${qIdx}"
+              data-opt="${oIdx}"
+              ${answered ? "disabled" : ""}
+              class="quiz-opt w-full text-left px-3.5 py-2.5 rounded-xl text-xs sm:text-sm border transition-all ${btnClass}"
+            >
+              ${opt}
+            </button>
+          `;
+            })
+            .join("");
+
+          return `
+          <div class="rounded-2xl p-5 bg-white/60 dark:bg-slate-900/50 border border-slate-200/80 dark:border-slate-800">
+            <p class="font-semibold text-sm text-slate-900 dark:text-white mb-3">${item.q}</p>
+            <div class="space-y-2">${optionsHtml}</div>
+          </div>
+        `;
+        }).join("");
+
+        container.querySelectorAll(".quiz-opt").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const qIdx = Number(btn.getAttribute("data-q"));
+            const oIdx = Number(btn.getAttribute("data-opt"));
+            if (quizAnswers[qIdx] !== undefined) return;
+            quizAnswers[qIdx] = oIdx;
+            renderQuiz();
+          });
+        });
+      }
+
+      // ---------- 8. INITIALIZATION ----------
+      document.addEventListener("DOMContentLoaded", () => {
+        loadSavedState();
+        initTheme();
+        initMobileMenu();
+        renderFilterPills();
+        renderSchemes();
+        renderChecklist();
+        renderQuiz();
+
+        const searchInput = document.getElementById("schemeSearch");
+        if (searchInput) {
+          searchInput.addEventListener("input", (e) => {
+            searchQuery = e.target.value;
+            renderSchemes();
+          });
+        }
+
+        const resetChecklistBtn = document.getElementById("resetChecklistBtn");
+        if (resetChecklistBtn) {
+          resetChecklistBtn.addEventListener("click", () => {
+            checkedDocs = {};
+            saveChecklistState();
+            renderChecklist();
+            showToast("Document checklist reset.");
+          });
+        }
+
+        const resetQuizBtn = document.getElementById("resetQuizBtn");
+        if (resetQuizBtn) {
+          resetQuizBtn.addEventListener("click", () => {
+            quizAnswers = {};
+            renderQuiz();
+            showToast("Quiz reset — try again!");
+          });
+        }
+
+        if (window.lucide) lucide.createIcons();
+      });
+    </script>
+  </body>
+</html>
